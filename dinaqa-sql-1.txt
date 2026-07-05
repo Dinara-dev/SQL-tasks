@@ -1,0 +1,199 @@
+
+--- 1. Texnomart: id, name_product, price, color, model, content, id_seriya - 15 ta tovar qoshasizla
+--- 2. Avtosalon: marka, model, color, price, year, engine, speed, weight - 10 ta moshina 
+--- 3. Karzinka: product_name, price, expire - 10 ta mahsulot! DATE  '2025-11-08'  
+
+CREATE TABLE Texnomart (
+        id INTEGER PRIMARY KEY,
+        name_product CHAR (20) NOT NULL,
+        price REAL NOT NULL,
+        color CHAR(20) NOT NULL,
+        model CHAR(20) NOT NULL, 
+        id_seriya INTEGER,
+        content TEXT 
+);     
+
+
+INSERT INTO Texnomart (id, name_product, price, color, model, id_seriya, content)
+VALUES (1, 'Smart_Televizor', 5000000, 'black', 'Nano_Cell', 31089, 'LG_Smart_Televizori'),
+       (2, 'Alisali_Yandex', 1590000, 'purple', 'Lite_3', 30835, 'Stansiyasi_aqlli_karnayi'),
+       (3, 'Dazmol', 32900, 'white-orange', 'Keramik', 28847, 'Braun_SI1009OR'),
+       (4, 'Changyutgich', 1599000, 'blue-black', 'Тeleskopik', 29277, 'Philips_changyutgichi'),
+       (5, 'Robot_changyutgichi', 2500000, 'white', 'Li-lon', 30881, 'Xiaomi_S20+_White_EU'),
+       (6, 'Smart_phone', 4349000, 'Awesome_Lavender', 'Super_AMOLED', 31370, 'Samsung_Galaxy_A36_5G_256GB'),
+       (7, 'Simsiz_quloqchinlar', 1587000, 'Silver', 'Bluetooth', 30011, 'Samsung_Galaxy_Buds3_Silver_Shadow'),
+       (8, 'Apple_MacBook', 43519000, 'Silver', 'Alyumin', 22847, 'Pro_16_M1_Pro_Noutbuki'), 
+       (9, 'HP_Noutbuki', 23379000, 'Silver', 'Metall', 25300, 'HP_Elitebook_x360_1030_3ZH08EA'),
+       (10, 'Ryukzag', 499000, 'Pink', 'Poliestr', 27572, 'Rivacase_Suzuka_7760'),
+       (11, 'Havo_Konditsioner', 3499000, 'Gold', 'R410A', 28975, 'Hisense_AST_09UW4SVETD11'),
+       (12, 'Havo_tozalagichi', 1299000, 'White', 'HEPA_Sensor', 31311, 'Xiaomi_Smart_Air_Purifier_4_Compact_EU'),
+       (13, 'Havo_namlagich', 2999000, 'Black', 'Ultratovushli', 28382, 'Tefal_HD5236F0_Elekron'),
+       (14, 'Dyson_Soch_turmaklagich', 8111000, 'Orange_silky', 'Multistayler', 32441, 'Dyson_HS08_Amber_Silk_Мultistayleri'),
+       (15, 'Sovutgich', 17899000, 'Silver', 'No_Frost', 31617, 'Haier_HB16FRSAAAERU_Sensor');
+
+
+
+SELECT * FROM Texnomart;
+
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+CREATE TABLE Avtosalon(
+          id_car  INTEGER PRIMARY KEY,
+          marka CHAR (20) NOT NULL, 
+          model CHAR (20) NOT NULL, 
+          color CHAR (20) NOT NULL, 
+          price REAL NOT NULL, 
+          year INTEGER NOT NULL, 
+          engine TEXT NOT NULL, 
+          speed INTEGER NOT NULL, 
+          weight INTEGER NOT NULL
+);
+
+
+INSERT INTO Avtosalon( id_car,  marka, model, color, price, year, engine, speed, weight)
+VALUES (001, 'Chevrolet', 'TAHOE-2', 'Black', 1464500000, 2026, '420_Ot_Kuchi', 170, 2420),
+       (002, 'Chevrolet', 'TRAVERSE_Z71', 'Sterling_Gray_Metallic', 795000000, 2025, '328_Ot_Kuchi', 200, 2206),
+       (003, 'Chevrolet',  'CAPTIVA_LT_2', 'Aurora_silver',  304900000, 2025, '149_Ot_Kuchi', 180, 1600),
+       (004, 'KIA', 'Kia_Sportage', 'Gravity_Blue', 382415000, 2021, '272_Ot_Kuchi', 201, 1650),
+       (005,'KIA', 'Kia_K5', 'Golden/Beige', 289000000, 2022, '150_Ot_Kuchi', 210, 1490),
+       (006,'KIA', 'Kia_Sonet', 'Sparkling_silver', 199900000, 2023, '115_Ot_Kuchi', 175, 1200),
+       (007,'BYD', 'CHAZOR CHAMPION', 'Sparkling_Blue', 262130000, 2024,  '197_Ot_Kuchi', 185, 1620),
+       (008,'BYD', 'SEAL_6', 'ICE_BLUE', 364400000, 2021, '218_Ot_Kuchi', 180, 2100),
+       (009,'Zeekr', 'ZEEKR_X', 'Crystal_White', 481000000, 2026, '272_Ot_Kuchi', 190, 2340),
+       (010,'Zeekr', 'ZEEKR_007', 'Smoky_Grey', 580400000, 2025, '422_Ot_Kuchi', 210, 2290); 
+       
+SELECT * FROM Avtosalon;
+
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+CREATE TABLE Karzinka(
+           id_product  INTEGER PRIMARY KEY,
+           product_name CHAR (20) NOT NULL, 
+           price REAL NOT NULL, 
+           expire_date DATE
+);
+
+
+
+INSERT INTO Karzinka(id_product,  product_name, price, expire_date)
+VALUES (1, 'Apelsin', 14990, '2026-05-01'),
+       (2,'Nestle_Dark_Chocolate', 13990, '2027-08-15'),
+       (3,'OREO', 23990, '2028-05-20' ),
+       (4,'Persil_GEL', 89990, '2029-06-18' ),
+       (5,'head&shoulders', 34990, '2030-02-10'),
+       (6,'Pepsi', 11990, '2025-01-01'),
+       (7,'Rexona', 199990, '2027-11-11'),
+       (8,'Bonduelle', 22942, '2027-04-10'),
+       (9,'Mozzarella', 50993, '2026-12-12'),
+       (10, 'Rozmetov_Kolbasa', 66990, '2028-03-26');
+       
+
+SELECT * FROM Karzinka;
+
+
+--------------------------------------------------------------------------------------
+
+/*------------------------SQLite Junior Level Tasks-----------------------------------
+
+------------------------------------------------------------------------------------
+
+/*1. SELECT va FROM
+Bazadagi 'students' jadvalidan barcha ustunlarni chiqaruvchi so‘rov yozing.
+Jadval: students (id, name, age, grade)*/
+
+CREATE TABLE students(
+     id INTEGER PRIMARY KEY,
+     name CHAR(20) NOT NULL,
+     age INTEGER NOT NULL,
+     grade INTEGER NOT NULL
+);
+
+INSERT INTO students(id, name, age, grade)
+VALUES (1, 'Dinara', 26, 5),
+       (2, 'Malika', 27, 5),
+       (3, 'Farangiz', 23, 5),
+       (4, 'Ozod', 28, 4),
+       (5, 'Munis', 29, 3),
+       (6, 'Julia', 32, 4),
+       (7, 'Leyla', 30, 3),
+       (8, 'Kamilla', 25, 2);
+         
+       
+SELECT * FROM students;
+
+
+/*2. WHERE va taqqoslash operatorlari (<, >, =)
+'students' jadvalidan yoshi 18 dan katta bo‘lgan o‘quvchilarni chiqaruvchi so‘rov yozing.*/
+
+INSERT INTO students(id, name, age, grade)
+VALUES (9, 'Omina', 17, 5),
+       (10, 'Nodir', 16, 3); 
+       
+
+SELECT * FROM students WHERE age > 18;
+SELECT * FROM students WHERE age < 27;
+
+/*3. BETWEEN
+'products' jadvalidan narxi 100 va 500 oralig‘ida bo‘lgan mahsulotlarni toping.
+Jadval: products (id, name, price)*/
+
+ 
+ 
+CREATE TABLE products(
+       id INTEGER PRIMARY KEY,
+       name CHAR(20) NOT NULL,
+       price REAL NOT NULL
+);
+
+
+INSERT INTO products(id, name, price)
+VALUES (1, 'shampoon', 50),
+       (2, 'tarvuz', 150),
+       (3, 'kolbasa', 700),
+       (4, 'vase', 200),
+       (5, 'sunglasses', 350),
+       (6, 'bag', 470),
+       (7, 'shoes', 500);   
+ 
+SELECT * FROM products;
+
+SELECT * FROM products WHERE price BETWEEN 100 and 500;
+
+
+/*4. AND operatori
+'employees' jadvalidan yoshi 25 dan katta VA maoshi 3000 dan yuqori bo‘lgan xodimlarni chiqaring.
+Jadval: employees (id, name, age, salary)*/
+
+CREATE TABLE employees( 
+   id INTEGER PRIMARY KEY,
+   name CHAR(20) NOT NULL,
+   age INTEGER NOT NULL,
+   salary REAL NOT NULL
+); 
+
+INSERT INTO employees(id, name, age, salary)
+VALUES(1, 'Dinara', 25, 7800),
+      (2, 'Malika', 17,  6500),
+      (3, 'Farangiz', 23, 2500),
+      (4, 'Ozod', 28, 5000),
+      (5, 'Munis', 29,  3600),
+      (6, 'Julia', 19, 1700),
+      (7, 'Leyla', 30, 8700),
+      (8, 'Kamilla', 27, 6000);
+      
+
+SELECT * FROM employees WHERE age > 25 AND salary > 3000;
+
+/*
+5. OR operatori
+'customers' jadvalidan shahri 'Tashkent' YOKI 'Samarkand' bo‘lgan mijozlarni toping.
+Jadval: customers (id, name, city)*/
+
+/*6. Bir nechta shart (AND + OR)
+'orders' jadvalidan summasi 1000 dan katta VA (statusi 'paid' YOKI 'shipped') bo‘lgan buyurtmalarni chiqaring.
+Jadval: orders (id, amount, status)*/
+
+/*7. Tenglik (== yoki =)
+'users' jadvalidan username'i 'admin' ga teng bo‘lgan foydalanuvchini toping.
+Jadval: users (id, username, password)*/
+

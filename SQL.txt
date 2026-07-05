@@ -1,0 +1,5 @@
+Texnomart: id, name_product, price, color, model, content, id_seriya - 15 ta tovar qoshasizla
+Avtosalon: marka, model, color, price, year, engine, speed, weight - 10 ta moshina 
+Karzinka: product_name, price, expire - 10 ta mahsulot! DATE  '2025-11-08'  
+
+

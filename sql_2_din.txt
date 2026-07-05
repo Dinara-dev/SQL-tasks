@@ -1,0 +1,148 @@
+CREATE TABLE IF NOT EXISTS kitoblar (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nomi TEXT NOT NULL,
+    muallif TEXT NOT NULL,
+    janr TEXT,
+    sahifa_soni INTEGER,
+    narx REAL,
+    nashr_yili INTEGER,
+    nashriyot TEXT,
+    til TEXT
+);
+
+INSERT INTO kitoblar (nomi, muallif, janr, sahifa_soni, narx, nashr_yili, nashriyot, til) VALUES
+('O‘tkan kunlar', 'Abdulla Qodiriy', 'Roman', 350, 45000, 2019, 'Sharq', 'O‘zbek'),
+('Kecha va kunduz', 'Cho‘lpon', 'Roman', 280, 42000, 2020, 'Yangi asr', 'O‘zbek'),
+('Harry Potter', 'J.K. Rowling', 'Fantastika', 500, 95000, 2021, 'Bloomsbury', 'Ingliz'),
+('Ikki eshik orasi', 'O’tkir Hoshimov', 'Roman', 400, 55000, 2018, 'Sharq', 'O‘zbek'),
+('Sherlock Holmes', 'Arthur Conan Doyle', 'Detektiv', 320, 65000, 2022, 'Penguin', 'Ingliz'),
+('Alkimyogar', 'Paulo Coelho', 'Falsafa', 250, 60000, 2017, 'Albom', 'Rus'),
+('Sariq devni minib', 'Xudoyberdi To‘xtaboyev', 'Bolalar', 200, 30000, 2015, 'Bolalar nashriyoti', 'O‘zbek'),
+('Master va Margarita', 'M. Bulgakov', 'Fantastika', 470, 70000, 2016, 'Eksmo', 'Rus'),
+('Yulduzli tunlar', 'Pirimqul Qodirov', 'Tarixiy', 450, 52000, 2019, 'Sharq', 'O‘zbek'),
+('1984', 'George Orwell', 'Fantastika', 310, 68000, 2021, 'Penguin', 'Ingliz');
+
+SELECT * FROM kitoblar;
+
+/*2️. Oddiy SELECT va ORDER BY
+Barcha kitoblarni ko‘rsating.
+Narxi bo‘yicha qimmatidan arzoniga tartiblang.
+Nashr yiliga ko‘ra eski kitoblardan yangi kitoblarga tartiblang.
+Avval janr bo‘yicha, keyin narx bo‘yicha (DESC) tartiblang.*/
+
+SELECT id, nomi, narx FROM kitoblar
+ORDER BY narx DESC;
+
+
+SELECT id, nomi, nashr_yili FROM kitoblar
+ORDER BY nashr_yili ASC;
+
+
+SELECT id, nomi, janr, narx FROM kitoblar
+ORDER BY janr, narx DESC;
+
+
+/*3️. WHERE bilan filterlash
+Faqat Fantastika janridagi kitoblarni chiqaring.
+Narxi 50000 so‘mdan yuqori bo‘lgan kitoblarni chiqaring.
+Sahifa soni 300–500 oralig‘ida bo‘lgan kitoblarni chiqaring.
+Nashr yili 2018 yoki 2021 bo‘lgan kitoblarni chiqaring.*/
+
+SELECT * FROM kitoblar WHERE janr='Fantastika';
+
+SELECT * FROM kitoblar WHERE narx > 50000;
+
+SELECT * FROM kitoblar WHERE sahifa_soni BETWEEN 300 and 500;
+
+SELECT * FROM kitoblar WHERE nashr_yili=2018 OR nashr_yili=2021;
+
+SELECT * FROM kitoblar WHERE nashr_yili IN (2018, 2021);
+
+
+/*4️. LIKE bilan qidirish
+Nomi ichida va so‘zi bor kitoblarni toping.
+Muallifi A harfi bilan boshlanadigan kitoblarni toping.*/
+
+SELECT * FROM kitoblar
+WHERE nomi LIKE '%va%';
+
+SELECT * FROM kitoblar
+WHERE muallif LIKE 'A%%';
+
+/*5️. Bir nechta shart bilan qidirish
+O‘zbek tilidagi va narxi 50000 dan yuqori bo‘lgan kitoblarni toping.
+Ingliz tilidagi, 2019 yildan keyin chiqqan kitoblarni toping.
+Fantastika janridagi, sahifa soni 400 dan oshgan kitoblarni toping.*/
+
+
+SELECT * FROM kitoblar 
+WHERE til='O‘zbek' AND (narx > 50000);
+
+SELECT * FROM kitoblar
+WHERE til='Ingliz' AND nashr_yili > 2019;
+
+SELECT * FROM kitoblar
+WHERE janr='Fantastika' AND sahifa_soni > 400;
+
+
+/*6️. Guruhlash va statistikalar
+Kutubxonadagi jami kitoblar sonini chiqaring.
+Kitoblarning o‘rtacha narxini 2 xonagacha yaxlitlab chiqaring.
+Eng qimmat kitob narxini va eng arzon kitob narxini toping.
+Har bir janr bo‘yicha nechta kitob borligini chiqaring.
+Har bir tildagi o‘rtacha narxni top va yuqoridan pastga tartiblang.
+Har bir muallif bo‘yicha eng qimmat kitob narxini chiqaring.*/
+
+
+SELECT COUNT(*) AS Jami_kitoblar FROM kitoblar;
+
+
+SELECT ROUND(AVG(narx), 2) AS ortacha_narx FROM kitoblar;
+
+
+SELECT MAX(narx), MIN(narx) FROM kitoblar;
+
+SELECT nomi, narx FROM kitoblar --- Eng qimmat kitob narxi
+ORDER BY narx DESC
+LIMIT 1;
+
+
+SELECT nomi, narx FROM kitoblar ----Eng arzon kitob narxi
+ORDER BY narx ASC
+LIMIT 1;
+
+
+SELECT janr, COUNT(*) AS Janr_boyicha_soni FROM kitoblar
+GROUP BY janr;
+
+
+SELECT til, AVG(narx) AS ortacha_narx FROM kitoblar
+GROUP BY til
+ORDER BY ortacha_narx DESC;
+
+
+SELECT muallif, MAX(narx) AS Eng_qimmat_kitoblar FROM kitoblar
+GROUP BY muallif;
+
+
+--7️. Qo‘shimcha murakkab vazifalar ⭐ 
+--TOP-3 eng qimmat kitoblar ro‘yxatini chiqaring (nomi, muallif, narx).
+--Har bir til bo‘yicha eng uzun (sahifasi ko‘p) kitobni toping.
+--2018–2022 yillarda chiqqan va narxi 60000 so‘mdan yuqori bo‘lgan kitoblarni toping.
+--Narxi 70000 so‘mdan yuqori va janri Fantastika bo‘lgan kitoblarni toping.
+
+
+
+SELECT nomi, muallif, narx FROM kitoblar --- top3 eng qimmat
+ORDER BY narx DESC
+LIMIT 3;
+
+SELECT nomi, til, MAX(sahifa_soni) AS Sahifasi_kop FROM kitoblar
+GROUP BY til;
+
+SELECT * FROM kitoblar
+WHERE nashr_yili IN (2018, 2022) AND narx > 60000;
+
+
+SELECT * FROM kitoblar
+WHERE narx > 70000 AND janr='Fantastika';

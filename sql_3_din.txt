@@ -1,0 +1,97 @@
+CREATE TABLE IF NOT EXISTS students(
+     student_id INTEGER PRIMARY KEY,
+     name TEXT,
+     age INTEGER );
+     
+CREATE TABLE IF NOT EXISTS courses (
+     course_id INTEGER PRIMARY KEY,
+     course_name TEXT );
+     
+CREATE TABLE grades(
+     grade_id INTEGER PRIMARY KEY,
+     student_id INTEGER,
+     course_id INTEGER,
+     score INTEGER,
+     
+     FOREIGN KEY (student_id) REFERENCES students(student_id),
+     FOREIGN KEY (course_id) REFERENCES courses(course_id));
+     
+
+INSERT INTO students (name, age) VALUES
+('Ali', 20),
+('Vali', 22),
+('Sardor', 21);
+
+INSERT INTO courses (course_name) VALUES
+('Math'),
+('Physics'),
+('English');
+
+INSERT INTO grades (student_id, course_id, score) VALUES
+(1, 1, 85),
+(1, 2, 78),
+(2, 1, 90),
+(2, 3, 88),
+(3, 2, 60);
+
+
+/*1-daraja 
+students jadvalidan yosh bo‘yicha saralang
+grades jadvalidan har bir studentning o‘rtacha bahosini chiqaring
+Eng katta bahoni toping*/
+
+
+SELECT * FROM students
+ORDER BY age DESC;
+
+
+SELECT student_id, AVG(score) AS ortacha_bahosi FROM grades
+GROUP BY student_id;
+
+
+SELECT MAX(score) FROM grades;
+
+
+
+/*2-daraja 
+Har bir fan bo‘yicha o‘rtacha bahoni chiqaring
+O‘rtacha bahosi 70 dan yuqori fanlarni toping (HAVING ishlatib)
+Bitta student yoshini UPDATE qiling*/
+
+SELECT course_id, AVG(score) AS avg_score FROM grades
+GROUP BY course_id;
+
+SELECT course_id, AVG(score) AS avg_score FROM grades
+GROUP BY course_id
+HAVING avg_score > 70;
+
+UPDATE students
+SET age ='23'
+WHERE student_id = 3;
+
+SELECT * FROM students;
+
+
+
+/*3-daraja
+Student + course + score ni JOIN qilib chiqaring
+Eng yaxshi 3 ta studentni toping
+UNION orqali student va course nomlarini birlashtiring*/
+
+
+SELECT s.name, c.course_name, g.score FROM grades g
+JOIN students s ON g.student_id = s.student_id
+JOIN courses c ON g.course_id = c.course_id;
+
+
+SELECT s.name, AVG(g.score) AS avg_score  FROM students s
+JOIN grades g ON s.student_id = g.student_id
+GROUP BY s.student_id
+ORDER BY avg_score DESC
+LIMIT 3;
+
+
+SELECT name FROM students
+UNION
+SELECT course_name FROM courses;
+
